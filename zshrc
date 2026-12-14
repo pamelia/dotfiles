@@ -86,7 +86,7 @@ zstyle ':fzf-tab:*' switch-group '<' '>'
 # Aliases
 if command -v eza >/dev/null 2>&1; then
   alias l='eza -la --sort=type --color=always --icons -F --no-permissions'
-  alias ls='eza --color=always --icons'
+  alias ls='eza --color=always --icons=always'
 elif [[ "$(uname -s)" == "Darwin" ]]; then
   alias l='ls -la'
   alias ls='ls -G'
