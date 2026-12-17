@@ -48,5 +48,4 @@ link_dotfile "$DOTFILES_DIR/dotfiles" "$HOME/.local/bin/dotfiles" || exit 1
 
 go install github.com/cloudflare/cfssl/cmd/...@latest || exit 1
 go install github.com/goreleaser/goreleaser/v2@latest || exit 1
-go install github.com/pamelia/git-crypt@latest || exit 1
 go install github.com/spf13/cobra-cli@latest || exit 1

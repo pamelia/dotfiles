@@ -22,7 +22,7 @@ brew "fd"
 brew "git-delta"
 brew "shellcheck"
 brew "stern"
-brew "tldr"
+brew "tlrc"
 
 # Explicit installs. Homebrew resolves their dependencies.
 brew "abseil"
