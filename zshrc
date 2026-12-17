@@ -146,6 +146,10 @@ get_pod_images() {
     kubectl -n "$namespace" get pod -o jsonpath="{range .items[*]}{.metadata.namespace}{'\t'}{.metadata.name}{'\t'}{range .spec.containers[*]}{.image}{'\t'}{end}{'\n'}"
 }
 
+if (( $+commands[kubectl] )); then
+  source "${${(%):-%x}:A:h}/zsh/kubernetes.zsh"
+fi
+
 fetch_crds_by_group() {
   local api_group="$1"
   local output_dir="$HOME/crds"

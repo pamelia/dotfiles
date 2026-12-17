@@ -62,6 +62,9 @@
           "template": "\u2388 {{ regexReplaceAll \"[.]tail[0-9a-f]+[.]ts[.]net$\" .Context \"\" }}{{if .Namespace}} :: {{.Namespace}}{{end}}",
           "foreground": "#7FD5EA",
           "background": "#1A3A3A",
+          "background_templates": [
+            "{{ if and .Env.KUBE_PROD_CONTEXTS (contains (printf \",%s,\" .Context) (printf \",%s,\" .Env.KUBE_PROD_CONTEXTS)) }}#B91C1C{{ end }}"
+          ],
           "type": "kubectl",
           "style": "diamond",
           "max_width": 109
@@ -75,6 +78,9 @@
           "template": "\u2388 {{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}}",
           "foreground": "#7FD5EA",
           "background": "#1A3A3A",
+          "background_templates": [
+            "{{ if and .Env.KUBE_PROD_CONTEXTS (contains (printf \",%s,\" .Context) (printf \",%s,\" .Env.KUBE_PROD_CONTEXTS)) }}#B91C1C{{ end }}"
+          ],
           "type": "kubectl",
           "style": "diamond",
           "min_width": 110
