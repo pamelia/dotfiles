@@ -66,19 +66,7 @@ if [ "$TERM_PROGRAM" != "Apple_Terminal" ]; then
   fi
 fi
 
-
-# History
-HISTSIZE=50000
-HISTFILE=~/.zsh_history
-SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_space
-setopt hist_ignore_all_dups
-setopt hist_save_no_dups
-setopt hist_ignore_dups
-setopt hist_find_no_dups
+source "${${(%):-%x}:A:h}/zsh/history.zsh"
 
 if [[ $TERM_PROGRAM == ghostty && -z $TMUX && -z $CMUX_WORKSPACE_ID ]]; then
   source "${${(%):-%x}:A:h}/ghostty/titles.zsh"
