@@ -1,5 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "transient_prompt": {
+    "template": "❯ ",
+    "foreground": "#7FD5EA",
+    "background": "transparent"
+  },
   "secondary_prompt": {
     "leading_diamond": " \ue0b6",
     "template": "<#1A3A3A>\ue0b6</>❯❯<#1A3A3A>\ue0b4</> ",
