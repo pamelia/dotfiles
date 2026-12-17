@@ -1,0 +1,9 @@
+# The shared appearance lives in ~/.config/ghostty/config for cmux.
+copy-on-select = clipboard
+keybind = global:ctrl+backquote=toggle_quick_terminal
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 15s
+
+# Let our zsh hooks own titles while keeping command tracking enabled.
+shell-integration-features = no-title
