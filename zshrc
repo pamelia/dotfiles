@@ -1,6 +1,10 @@
-if [[ -f /opt/homebrew/bin/brew ]]; then
+# Retain the first occurrence when login shells and local overrides add paths.
+typeset -U path fpath
+if [[ -n $HOMEBREW_PREFIX && -x $HOMEBREW_PREFIX/bin/brew ]]; then
+  path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" "${path[@]}")
+elif [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [[ -f /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 [[ -d "$HOME/.local/bin" ]] && export PATH="$HOME/.local/bin:$PATH"
@@ -47,6 +51,9 @@ zinit snippet OMZP::python
 zinit snippet OMZP::sudo
 
 # Load completions
+if [[ -n $HOMEBREW_PREFIX && -d $HOMEBREW_PREFIX/share/zsh/site-functions ]]; then
+  fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" "${fpath[@]}")
+fi
 fpath+=~/.zfunc
 autoload -Uz compinit && compinit
 
@@ -99,7 +106,7 @@ alias gc='czg ai -N=5'
 
 # Shell integrations
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init --cmd cd zsh)"
-command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd)"
+command -v fnm >/dev/null 2>&1 && eval "$(fnm env --shell zsh --use-on-cd)"
 
 # Env variables
 export LANG="en_US.UTF-8"
@@ -118,28 +125,11 @@ export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 
-export PATH="$PATH:/usr/local/go/bin"
-export PATH="$PATH:$HOME/go/bin"
-export PATH=$PATH:/opt/homebrew/bin:$HOME/go/bin:$HOME/gwctl/bin
-
-# Google Cloud SDK.
-[[ -f "$HOME"/google-cloud-sdk/path.zsh.inc ]] && source "$HOME"/google-cloud-sdk/path.zsh.inc
-[[ -f "$HOME"/google-cloud-sdk/completion.zsh.inc ]] && source "$HOME"/google-cloud-sdk/completion.zsh.inc
-
-
-# Load a few important annexes, without Turbo
-# (this is currently required for annexes)
-zinit light-mode for \
-    zdharma-continuum/zinit-annex-as-monitor \
-    zdharma-continuum/zinit-annex-bin-gem-node \
-    zdharma-continuum/zinit-annex-patch-dl \
-    zdharma-continuum/zinit-annex-rust
-
-### End of Zinit's installer chunk
+path+=(/usr/local/go/bin "$HOME/go/bin" /opt/homebrew/bin "$HOME/gwctl/bin")
 
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init - zsh)"
+command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init - --no-rehash zsh)"
 
 # Ensure emacs-style keybindings are enabled (this includes Ctrl-a and Ctrl-k)
 bindkey -e
@@ -177,13 +167,16 @@ doppler_init() {
     export DOPPLER_TOKEN=$(doppler configure get token --plain)
 }
 
-if command -v argo > /dev/null; then
-  source <(argo completion zsh)
+source "${${(%):-%x}:A:h}/zsh/completions.zsh"
+
+# Local overrides may already initialize Worktrunk.
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+if (( $+commands[wt] && ! $+functions[wt] )); then
+  eval "$(command wt config shell init zsh)"
 fi
-
-# Whatever you for some reason don't want to have in git, put it here
-if [[ -f "$HOME"/.zshrc.local ]]; then source "$HOME"/.zshrc.local; fi
-
-if command -v but >/dev/null 2>&1; then
-  eval "$(but completions zsh)"
+if (( $+commands[direnv] )); then
+  eval "$(direnv hook zsh)"
+fi
+if (( $+commands[delta] )); then
+  export GIT_PAGER="${GIT_PAGER:-delta}"
 fi
