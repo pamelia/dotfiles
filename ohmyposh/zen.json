@@ -12,20 +12,20 @@
       "alignment": "left",
       "segments": [
         {
-          "properties": {
+          "options": {
             "cache_duration": "none",
             "style": "full"
           },
           "leading_diamond": "\ue0b6",
           "trailing_diamond": "\ue0b4",
-          "template": "\ue5ff {{ .Path }}",
+          "template": "\ue5ff {{ with .Segments.Git }}{{ if and (ge (len .RepoName) 30) (regexMatch \"^[[:alnum:]]+(-[[:alnum:]]+){2,}$\" .RepoName) }}{{ initials (replace \"-\" \" \" .RepoName) }}{{ else }}{{ .RepoName }}{{ end }}{{ with .RelativeDir }}/{{ . }}{{ end }}{{ else }}{{ .Path }}{{ end }}",
           "foreground": "#3EC669",
           "background": "#29315A",
           "type": "path",
           "style": "diamond"
         },
         {
-          "properties": {
+          "options": {
             "cache_duration": "none",
             "fetch_status": true,
             "fetch_upstream_icon": true,
@@ -49,91 +49,20 @@
       "alignment": "right",
       "segments": [
         {
-          "properties": {
-            "cache_duration": "none"
-          },
-          "leading_diamond": "\ue0b6",
-          "trailing_diamond": "\ue0b4",
-          "template": " {{ if .Error }}{{ .Error }}{{ else }}{{ if .Version }}\uf487 {{.Version}}{{ end }} {{ if .Name }}{{ .Name }}{{ end }}{{ end }} ",
-          "foreground": "#3EC669",
-          "background": "#29315A",
-          "type": "project",
-          "style": "diamond"
-        },
-        {
-          "properties": {
+          "options": {
             "cache_duration": "none"
           },
           "leading_diamond": " \ue0b6",
           "trailing_diamond": "\ue0b4",
-          "template": "\ue235{{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }} {{ .Full }}{{ end }}",
-          "foreground": "#E4F34A",
-          "background": "#29315A",
-          "type": "python",
-          "style": "diamond"
-        },
-        {
-          "properties": {
-            "cache_duration": "none"
-          },
-          "leading_diamond": " \ue0b6",
-          "trailing_diamond": "\ue0b4",
-          "template": "\ue626{{ if .Error }}{{ .Error }}{{ else }} {{ .Full }}{{ end }}",
+          "template": "\u2388 {{ regexReplaceAll \"[.]tail[0-9a-f]+[.]ts[.]net$\" .Context \"\" }}{{if .Namespace}} :: {{.Namespace}}{{end}}",
           "foreground": "#7FD5EA",
           "background": "#29315A",
-          "type": "go",
-          "style": "diamond"
+          "type": "kubectl",
+          "style": "diamond",
+          "max_width": 109
         },
         {
-          "properties": {
-            "cache_duration": "none"
-          },
-          "leading_diamond": " \ue0b6",
-          "trailing_diamond": "\ue0b4",
-          "template": "\ue718{{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }} {{ .Full }}",
-          "foreground": "#42E66C",
-          "background": "#29315A",
-          "type": "node",
-          "style": "diamond"
-        },
-        {
-          "properties": {
-            "cache_duration": "none"
-          },
-          "leading_diamond": " \ue0b6",
-          "trailing_diamond": "\ue0b4",
-          "template": "\ue791{{ if .Error }}{{ .Error }}{{ else }} {{ .Full }}{{ end }}",
-          "foreground": "#E64747",
-          "background": "#29315A",
-          "type": "ruby",
-          "style": "diamond"
-        },
-        {
-          "properties": {
-            "cache_duration": "none"
-          },
-          "leading_diamond": " \ue0b6",
-          "trailing_diamond": "\ue0b4",
-          "template": "\ue738{{ if .Error }}{{ .Error }}{{ else }} {{ .Full }}{{ end }}",
-          "foreground": "#E64747",
-          "background": "#29315A",
-          "type": "java",
-          "style": "diamond"
-        },
-        {
-          "properties": {
-            "cache_duration": "none"
-          },
-          "leading_diamond": " \ue0b6",
-          "trailing_diamond": "\ue0b4",
-          "template": "{{.Context}}/{{.Namespace}}",
-          "foreground": "#9B6BDF",
-          "background": "#29315A",
-          "type": "julia",
-          "style": "diamond"
-        },
-        {
-          "properties": {
+          "options": {
             "cache_duration": "none"
           },
           "leading_diamond": " \ue0b6",
@@ -142,22 +71,11 @@
           "foreground": "#7FD5EA",
           "background": "#29315A",
           "type": "kubectl",
-          "style": "diamond"
+          "style": "diamond",
+          "min_width": 110
         },
         {
-          "properties": {
-            "cache_duration": "none",
-            "time_format": "15:04:05"
-          },
-          "leading_diamond": " \ue0b6",
-          "trailing_diamond": "\ue0b4",
-          "foreground": "#007ACC",
-          "background": "#29315A",
-          "type": "time",
-          "style": "diamond"
-        },
-        {
-          "properties": {
+          "options": {
             "cache_duration": "none",
             "style": "austin",
             "threshold": 150
@@ -177,7 +95,7 @@
       "alignment": "left",
       "segments": [
         {
-          "properties": {
+          "options": {
             "cache_duration": "none"
           },
           "leading_diamond": "\ue0b6",
@@ -195,6 +113,6 @@
       "newline": true
     }
   ],
-  "version": 3,
+  "version": 4,
   "final_space": true
 }
