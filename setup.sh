@@ -26,6 +26,13 @@ link_dotfile() {
     ln -sfn "$src" "$dest"
 }
 
+if [[ $OSTYPE == darwin* ]]; then
+    ghostty_mac="$HOME/Library/Application Support/com.mitchellh.ghostty"
+    mkdir -p "$HOME/.config/ghostty" "$ghostty_mac" || exit 1
+    link_dotfile "$DOTFILES_DIR/ghostty/config" "$HOME/.config/ghostty/config" || exit 1
+    link_dotfile "$DOTFILES_DIR/ghostty/macos" "$ghostty_mac/config" || exit 1
+fi
+
 link_dotfile "$DOTFILES_DIR/zshrc" "$HOME/.zshrc" || exit 1
 link_dotfile "$DOTFILES_DIR/tmux.conf" "$HOME/.tmux.conf" || exit 1
 

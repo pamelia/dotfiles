@@ -80,6 +80,10 @@ setopt hist_save_no_dups
 setopt hist_ignore_dups
 setopt hist_find_no_dups
 
+if [[ $TERM_PROGRAM == ghostty && -z $TMUX && -z $CMUX_WORKSPACE_ID ]]; then
+  source "${${(%):-%x}:A:h}/ghostty/titles.zsh"
+fi
+
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
