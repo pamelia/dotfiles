@@ -21,19 +21,31 @@ brew install --cask akuity claude-code codex kuttl-cli ngrok
 
 DOTFILES_DIR="${0:A:h}"
 
-if [[ -f "$HOME/.zshrc" && ! -L "$HOME/.zshrc" ]]; then
-    mv "$HOME/.zshrc" "$HOME/.zshrc.backup"
-fi
+link_dotfile() {
+    local src="$1" dest="$2" backup="$2.backup"
+    local -i n=0
 
-if [[ -f "$HOME/.tmux.conf" && ! -L "$HOME/.tmux.conf" ]]; then
-    mv "$HOME/.tmux.conf" "$HOME/.tmux.conf.backup"
-fi
+    if [[ -e "$dest" && ! -L "$dest" ]]; then
+        if [[ ! -f "$dest" ]]; then
+            print -u2 "Cannot replace non-file $dest"
+            return 1
+        fi
+        while [[ -e "$backup" || -L "$backup" ]]; do
+            backup="$dest.backup.$((++n))"
+        done
+        mv "$dest" "$backup" || return 1
+    fi
 
-ln -sfn "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
-ln -sfn "$DOTFILES_DIR/tmux.conf" "$HOME/.tmux.conf"
+    ln -sfn "$src" "$dest"
+}
 
-mkdir -p "$HOME/.config/ohmyposh"
-install -m 644 "$DOTFILES_DIR/ohmyposh/zen.json" "$DOTFILES_DIR/ohmyposh/zen-lima.json" "$HOME/.config/ohmyposh"
+link_dotfile "$DOTFILES_DIR/zshrc" "$HOME/.zshrc" || exit 1
+link_dotfile "$DOTFILES_DIR/tmux.conf" "$HOME/.tmux.conf" || exit 1
+
+mkdir -p "$HOME/.config/ohmyposh" || exit 1
+for theme in zen.json zen-lima.json; do
+    link_dotfile "$DOTFILES_DIR/ohmyposh/$theme" "$HOME/.config/ohmyposh/$theme" || exit 1
+done
 
 source "$HOME/.zshrc"
 

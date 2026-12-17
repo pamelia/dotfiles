@@ -10,9 +10,10 @@ Run the bootstrap script from the repo:
 ./setup.sh
 ```
 
-The script installs the current Homebrew taps, formulae, and casks, links
-`~/.zshrc` and `~/.tmux.conf` back to this checkout, installs the oh-my-posh
-themes, and installs a few Go tools.
+The script installs the Homebrew taps, formulae, casks, and Go tools. It links
+`~/.zshrc`, `~/.tmux.conf`, and both Zen themes in `~/.config/ohmyposh/` to this
+checkout. After setup, new shells pick up theme updates from `git pull`.
 
-Existing non-symlink `~/.zshrc` and `~/.tmux.conf` files are moved aside with a
-`.backup` suffix before linking.
+Setup moves existing regular files to `.backup` before linking. If that name
+is taken, it uses `.backup.1`, `.backup.2`, and so on. Running setup again
+refreshes the links without backing them up.
