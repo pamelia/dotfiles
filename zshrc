@@ -138,10 +138,7 @@ command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init - --no-rehash zsh)"
 # Ensure emacs-style keybindings are enabled (this includes Ctrl-a and Ctrl-k)
 bindkey -e
 
-# Use fzf for history search
-if command -v fzf >/dev/null 2>&1; then
-    bindkey '^r' fzf-history-widget
-fi
+source "${${(%):-%x}:A:h}/zsh/navigation.zsh"
 
 # Misc functions
 get_pod_images() {
